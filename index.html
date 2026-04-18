@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Startup Creative</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="container nav">
+     <center><h2 class="logo">Thiru Startup</h2></center>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1>
+      Creative <span>startup</span> company website <br>
+      to present your amazing ideas
+    </h1>
+    <p>Watch a video introduction from another world</p>
+
+    <div class="play-btn" onclick="openVideo()">▶</div>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal" class="modal">
+  <span class="close" onclick="closeVideo()">×</span>
+  <iframe id="videoFrame"></iframe>
+</div>
+
+<!-- SPLIT -->
+<section class="split container reveal">
+  <div class="left">
+    <p class="small">Always at service!</p>
+    <h2>Splendid ideas for starting new business</h2>
+    <button class="btn">Explore more</button>
+  </div>
+
+  <div class="right">
+    <div class="item"><i class="fas fa-bolt"></i><h4>Fast & effective</h4></div>
+    <div class="item"><i class="fas fa-tv"></i><h4>Marketing strategy</h4></div>
+    <div class="item"><i class="fas fa-user"></i><h4>Consulting</h4></div>
+    <div class="item"><i class="fas fa-headset"></i><h4>Startup support</h4></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid container">
+    <div><h2 class="count">32</h2><p>Businesses built</p></div>
+    <div><h2 class="count">100</h2><p>Milestones</p></div>
+    <div><h2 class="count">5000</h2><p>Reviews</p></div>
+    <div><h2 class="count">65</h2><p>Employees</p></div>
+  </div>
+</section>
+
+<!-- TWO COLUMN -->
+<section class="two-col container reveal">
+  <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+  <div>
+    <h2>Highest security in the castle</h2>
+    <ul>
+      <li>✔ Password protection</li>
+      <li>✔ 2-step auth</li>
+      <li>✔ Face recognition</li>
+    </ul>
+  </div>
+</section>
+
+<section class="two-col container reverse reveal">
+  <div>
+    <h2>World’s most amazing ideas are living here</h2>
+  </div>
+  <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+</section>
+
+<!-- GALLERY -->
+<section class="gallery container reveal">
+  <h2>Gallery</h2>
+  <div class="grid">
+    <img src="https://homebazaar-blog.s3.ap-south-1.amazonaws.com/knowledge/wp-content/uploads/2022/08/16060740/FeatureImage_Top-10-IT-Hubs-In-India-2022.webp">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonials container reveal">
+  <div class="left">
+    <h2>Our customers love what we do</h2>
+    <button class="btn">Contact us</button>
+  </div>
+
+  <div class="right">
+    <div class="card">Amazing service – Kate</div>
+    <div class="card">Great support – John</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 Startup Creative</p>
+</footer>
+
+<!-- FLOATING SIDEBAR -->
+<div class="floating-bar">
+  <i class="fas fa-layer-group"></i>
+  <i class="fas fa-glasses"></i>
+  <i class="fas fa-shopping-bag"></i>
+  <i class="fas fa-question-circle"></i>
+  <i class="fas fa-globe"></i>
+  <i class="fas fa-envelope"></i>
+</div>
+
+
+<!-- SCROLL TOP -->
+<div id="scrollTop" onclick="scrollTopFunc()">↑</div>
+
+<!-- JS -->
+<script>
+function openVideo(){
+  document.getElementById("videoModal").style.display="block";
+  document.getElementById("videoFrame").src="https://pixabay.com/videos/download/video-3576_medium.mp4";
+}
+function closeVideo(){
+  document.getElementById("videoModal").style.display="none";
+  document.getElementById("videoFrame").src="";
+}
+
+// COUNTER + ANIMATION
+window.addEventListener("scroll", ()=>{
+  document.querySelectorAll(".reveal").forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-100){
+      el.classList.add("active");
+    }
+  });
+
+  let btn = document.getElementById("scrollTop");
+  if(window.scrollY>300) btn.classList.add("show");
+  else btn.classList.remove("show");
+});
+
+function scrollTopFunc(){
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
